@@ -1,4 +1,5 @@
 import { toast } from "react-toastify";
+import styles from "../styles/DeleteButton.module.css";
 
 interface DeleteButtonProps {
   id: number;
@@ -24,7 +25,7 @@ function DeleteButton({ id, updateCatalog }: DeleteButtonProps) {
   };
 
   return (
-    <button type="button" onClick={hDeleteEq}>
+    <button className={styles.button_delete} type="button" onClick={hDeleteEq}>
       Delete
     </button>
   );

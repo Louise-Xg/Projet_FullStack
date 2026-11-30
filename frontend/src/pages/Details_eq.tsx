@@ -3,10 +3,13 @@ import { useState, useEffect } from "react";
 import type { Earthquake } from "../types/Earthquake";
 import { Link } from "react-router";
 import styles from "../styles/Details_eq.module.css";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 
 function Details_eq() {
   // 1. Get id from the url of the backend/blablabla/id, here the id is a string
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [target_earthquake, setTarget_Earthquake] = useState<Earthquake | null>(
     null,
@@ -20,6 +23,22 @@ function Details_eq() {
     }
     fetchData();
   }, []);
+
+  const hDeleteEq = async () => {
+    if (confirm("Are you sure you want to delete this earthquake?")) {
+      if (
+        confirm(
+          "How dare you?! \n Do you REALLY want to delete this earthquake?! \n YOU EVIL PERSON!",
+        )
+      ) {
+        await fetch(`http://localhost:30000/eq_catalog/${id}`, {
+          method: "DELETE",
+        });
+        navigate("/full_eq_catalog");
+        toast("You... did it !");
+      }
+    }
+  };
 
   // 2. Handle missing earthquakes, in case of no EQ id found, then display a msg like:  "there is no corresponding EQ to this id"
   if (target_earthquake === null) {
@@ -45,6 +64,7 @@ function Details_eq() {
         <Link to="/full_eq_catalog">
           <button className={styles.returnbutton}> ↵ Return</button>
         </Link>
+        <button onClick={hDeleteEq}>Delete</button>
       </nav>
     </section>
   );

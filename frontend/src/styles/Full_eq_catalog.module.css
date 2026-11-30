@@ -109,3 +109,10 @@
   color: var(--darkgrey-color);
   width: 10%;
 }
+
+.buttons_part {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}

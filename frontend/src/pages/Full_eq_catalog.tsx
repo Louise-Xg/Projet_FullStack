@@ -61,16 +61,18 @@ function Full_eq_catalog() {
                 <p>{target_earthquake.event_time}</p>
                 <p>{target_earthquake.location}</p>
               </div>
-              <Link to={`/full_eq_catalog/${target_earthquake.id}`}>
-                <div className={styles.arrow_details}>
-                  <p>►</p>
-                </div>
-              </Link>
 
-              <DeleteButton
-                id={target_earthquake.id} //id of the earthquake to delete
-                updateCatalog={MostRecentCatalog} // update the displayed catalog earthquakes after successful deletion occuring in the function DeleteButton
-              />
+              <nav className={styles.buttons_part}>
+                <Link to={`/full_eq_catalog/${target_earthquake.id}`}>
+                  <div className={styles.arrow_details}>
+                    <p> ► </p>
+                  </div>
+                </Link>
+                <DeleteButton
+                  id={target_earthquake.id} //id of the earthquake to delete
+                  updateCatalog={MostRecentCatalog} // update the displayed catalog earthquakes after successful deletion occuring in the function DeleteButton
+                />
+              </nav>
             </li>
           );
         })}
