@@ -22,8 +22,8 @@
   --midgrey-color: #e5e5ea;
   --darkgrey-color: #8e8e93;
   --navy-color: #00106b;
-  --black-color: #0000;
-  --white-color: #ffff;
+  --black-color: #000000;
+  --white-color: #ffffff;
 
   /* Earthquake color scale according to magnitude */
   --red-color: #db7476;

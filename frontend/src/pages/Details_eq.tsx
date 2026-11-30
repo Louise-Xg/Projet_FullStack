@@ -61,6 +61,11 @@ function Details_eq() {
       </div>
 
       <nav className={styles.navbutton}>
+        <Link to="/feedbacks">
+          <button className={styles.formularbutton}>
+            Did you feel it? Share with us
+          </button>
+        </Link>
         <Link to="/full_eq_catalog">
           <button className={styles.returnbutton}> ↵ Return</button>
         </Link>
