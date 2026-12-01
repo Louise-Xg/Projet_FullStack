@@ -34,7 +34,7 @@
 }
 
 .id_earthquake_field {
-  width: 0.5rem;
+  width: 1rem;
   border-radius: 100%;
   background-color: var(--lightgrey-color);
 }
