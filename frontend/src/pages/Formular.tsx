@@ -33,9 +33,10 @@ function Formular({ id_earthquake }: FormularProps) {
         onClick={handleTextClick}
         role="button"
         aria-expanded={isMessageVisible}
-        className="title"
+        className={styles.titleh3}
       >
-        Did you feel it? Share your experience with us ▾
+        <span>Did you feel it?</span>
+        <span>Share your experience with us ▾</span>
       </h3>
 
       {isMessageVisible && (
