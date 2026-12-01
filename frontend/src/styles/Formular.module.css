@@ -34,8 +34,23 @@
 }
 
 .id_earthquake_field {
-  width: 0.8rem;
-  border-radius: 50%;
+  width: 0.5rem;
+  border-radius: 100%;
+  background-color: var(--lightgrey-color);
+}
+
+.formular input {
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 0.3rem solid var(--lightgrey-color);
+  font-family: var(--font-main);
+}
+
+.formular textarea {
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 0.3rem solid var(--lightgrey-color);
+  font-family: var(--font-main);
 }
 
 .submitbutton {
