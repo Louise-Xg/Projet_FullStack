@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import styles from "../styles/Details_eq.module.css";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router";
+import Formular from "./Formular";
 
 function Details_eq() {
   // 1. Get id from the url of the backend/blablabla/id, here the id is a string
@@ -60,12 +61,9 @@ function Details_eq() {
         <p>Longitude: {target_earthquake.longitude} °</p>
       </div>
 
+      <Formular id_earthquake={target_earthquake.id} />
+
       <nav className={styles.navbutton}>
-        <Link to="/feedbacks">
-          <button className={styles.formularbutton}>
-            Did you feel it? Share with us
-          </button>
-        </Link>
         <Link to="/full_eq_catalog">
           <button className={styles.returnbutton}> ↵ Return</button>
         </Link>

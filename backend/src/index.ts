@@ -48,14 +48,14 @@ app.delete("/eq_catalog/:id", async (req, res) => {
 });
 
 app.get("/feedbacks", async (req, res) => {
-  const { rows } = await db.query("SELECT * FROM feebacks");
+  const { rows } = await db.query("SELECT * FROM feedbacks");
   res.json(rows);
 });
 
 app.post("/feedbacks", async (req, res) => {
   const { rows } = await db.query(
-    `INSERT INTO feebacks (username, message) VALUES ($1, $2)`,
-    [req.body.username, req.body.content],
+    `INSERT INTO feedbacks (username, message, eq_catalog_id) VALUES ($1, $2, $3)`,
+    [req.body.username, req.body.content, req.body.eq_catalog_id],
   );
 
   res.json(rows);

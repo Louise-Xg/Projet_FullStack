@@ -13,7 +13,6 @@ function App() {
       <Routes>
         <Route path="/full_eq_catalog" element={<Full_eq_catalog />} />
         <Route path="/full_eq_catalog/:id" element={<Details_eq />} />
-        <Route path="/feedbacks" element={<Formular />} />
       </Routes>
       <Footer />
     </>
