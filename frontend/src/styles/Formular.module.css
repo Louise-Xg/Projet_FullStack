@@ -1,0 +1,65 @@
+.formularsection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 1rem 0;
+
+  border-radius: 1rem;
+  border: 0.1rem solid var(--white-color);
+  padding: 1rem;
+}
+
+.titleh3 {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: var(--font-weight-normal-bold);
+}
+
+.formular {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem;
+}
+
+.id_earthquake_area {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.id_earthquake_field {
+  width: 1rem;
+  border-radius: 100%;
+  background-color: var(--lightgrey-color);
+}
+
+.formular input {
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 0.3rem solid var(--lightgrey-color);
+  font-family: var(--font-main);
+}
+
+.formular textarea {
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 0.3rem solid var(--lightgrey-color);
+  font-family: var(--font-main);
+}
+
+.submitbutton {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--navy-color);
+  color: var(--white-color);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.submitbutton:hover {
+  opacity: 0.8;
+}

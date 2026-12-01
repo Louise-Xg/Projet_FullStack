@@ -2,11 +2,13 @@ import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
+import { json } from "express";
 
 config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use(json());
 
 const db = new Pool({
   //can find these data in the settings of Home PGSQL on SQLectron
@@ -43,6 +45,20 @@ app.delete("/eq_catalog/:id", async (req, res) => {
     Number(req.params.id),
   ]);
   res.json(rows[0]);
+});
+
+app.get("/feedbacks", async (req, res) => {
+  const { rows } = await db.query("SELECT * FROM feedbacks");
+  res.json(rows);
+});
+
+app.post("/feedbacks", async (req, res) => {
+  const { rows } = await db.query(
+    `INSERT INTO feedbacks (username, message, eq_catalog_id) VALUES ($1, $2, $3)`,
+    [req.body.username, req.body.content, req.body.eq_catalog_id],
+  );
+
+  res.json(rows);
 });
 
 app.listen(PORT, () => {
