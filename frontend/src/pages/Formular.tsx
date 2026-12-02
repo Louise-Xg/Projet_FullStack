@@ -18,6 +18,8 @@ function Formular({ id_earthquake }: FormularProps) {
       headers: { "Content-Type": "application/json" }, //need to be written or else backend cannot read
       body: JSON.stringify(data), //transform js object into a string
     });
+
+    evt.target.reset(); //reset formular content
   };
 
   //Set the formular visible or not by clicking on it:
