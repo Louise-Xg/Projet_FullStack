@@ -6,6 +6,7 @@ import styles from "../styles/Details_eq.module.css";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router";
 import Formular from "./Formular";
+import InteractiveMap from "../components/InteractiveMap";
 
 function Details_eq() {
   // 1. Get id from the url of the backend/blablabla/id, here the id is a string
@@ -51,6 +52,8 @@ function Details_eq() {
     <section className={styles.section_eq_details}>
       <h2>Earthquake Details</h2>
 
+      <InteractiveMap select_earthquake={target_earthquake} />
+
       <div className={styles.presentation_eq_details}>
         <p>Location: {target_earthquake.location}</p>
         <p>Magnitude: {target_earthquake.magnitude}</p>
@@ -65,9 +68,9 @@ function Details_eq() {
 
       <nav className={styles.navbutton}>
         <Link to="/full_eq_catalog">
-          <button className={styles.returnbutton}> ↵ Return</button>
+          <button className={styles.returnbutton}> ↵ Return </button>
         </Link>
-        <button onClick={hDeleteEq}>Delete</button>
+        <button onClick={hDeleteEq}> Delete </button>
       </nav>
     </section>
   );

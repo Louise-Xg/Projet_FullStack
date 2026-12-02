@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 
 app.get("/eq_catalog", async (req, res) => {
   const { rows } = await db.query(
-    "SELECT id, event_time, magnitude, magnitude_type, location, latitude, longitude, depth_km FROM eq_catalog LIMIT 10",
+    "SELECT id, event_time, magnitude, magnitude_type, location, latitude, longitude, depth_km FROM eq_catalog LIMIT 20",
   );
   res.json(rows);
 });

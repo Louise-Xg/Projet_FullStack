@@ -2,7 +2,7 @@ import type { SubmitEvent } from "react";
 import styles from "../styles/Formular.module.css";
 import { useState } from "react";
 
-type FormularProps = {
+export type FormularProps = {
   id_earthquake: number;
 };
 
