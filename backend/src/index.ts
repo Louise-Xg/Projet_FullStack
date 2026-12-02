@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 
 app.get("/eq_catalog", async (req, res) => {
   const { rows } = await db.query(
-    "SELECT id, event_time, magnitude, magnitude_type, location, latitude, longitude, depth_km FROM eq_catalog LIMIT 10",
+    "SELECT id, event_time, magnitude, magnitude_type, location, latitude, longitude, depth_km FROM eq_catalog LIMIT 20",
   );
   res.json(rows);
 });
@@ -55,7 +55,7 @@ app.get("/feedbacks", async (req, res) => {
 app.post("/feedbacks", async (req, res) => {
   const { rows } = await db.query(
     `INSERT INTO feedbacks (username, message, eq_catalog_id) VALUES ($1, $2, $3)`,
-    [req.body.username, req.body.content, req.body.eq_catalog_id],
+    [req.body.username, req.body.message, req.body.eq_catalog_id],
   );
 
   res.json(rows);
