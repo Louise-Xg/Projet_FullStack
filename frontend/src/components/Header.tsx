@@ -15,6 +15,10 @@ function Header() {
         <Link to="/full_eq_catalog">
           <button> ⍟ Earthquakes</button>
         </Link>
+
+        <Link to="/feedbacks">
+          <button> ⍟ View All Feedback</button>
+        </Link>
       </nav>
     </header>
   );
