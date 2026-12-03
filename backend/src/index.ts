@@ -19,10 +19,12 @@ const db = new Pool({
   database: process.env.PG_DATABASE,
 });
 
+//Initialization:
 app.get("/", (req, res) => {
   res.json({ msg: "Hello dear visitor, please go to /eq_catalog" });
 });
 
+//Get first table:
 app.get("/eq_catalog", async (req, res) => {
   const { rows } = await db.query(
     "SELECT id, event_time, magnitude, magnitude_type, location, latitude, longitude, depth_km FROM eq_catalog LIMIT 20",
@@ -30,6 +32,7 @@ app.get("/eq_catalog", async (req, res) => {
   res.json(rows);
 });
 
+//Get a target row of table:
 app.get("/eq_catalog/:id", async (req, res) => {
   //here the id is actually a string
   const { rows } = await db.query(
@@ -40,6 +43,7 @@ app.get("/eq_catalog/:id", async (req, res) => {
   res.json(rows[0]); //because if not [0], we have[ { id: 5, magnitude: "6.50", blabla ];
 });
 
+//Delete a target row of table:
 app.delete("/eq_catalog/:id", async (req, res) => {
   const { rows } = await db.query("DELETE FROM eq_catalog WHERE id=$1", [
     Number(req.params.id),
@@ -47,11 +51,13 @@ app.delete("/eq_catalog/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
+//Get second table:
 app.get("/feedbacks", async (req, res) => {
   const { rows } = await db.query("SELECT * FROM feedbacks");
   res.json(rows);
 });
 
+//Create new row for second table:
 app.post("/feedbacks", async (req, res) => {
   const { rows } = await db.query(
     `INSERT INTO feedbacks (username, message, eq_catalog_id) VALUES ($1, $2, $3)`,
@@ -59,6 +65,15 @@ app.post("/feedbacks", async (req, res) => {
   );
 
   res.json(rows);
+});
+
+//Modify row of second table, in order to update a table choose "path" or "put":
+app.patch("/feedbacks", async (req, res) => {
+  const { rows } = await db.query(
+    `UPDATE feedbacks SET username=$1, message=$2 WHERE id=$3`,
+    [req.body.username, req.body.message, Number(req.body.id)],
+  );
+  res.json(rows[0]);
 });
 
 app.listen(PORT, () => {
