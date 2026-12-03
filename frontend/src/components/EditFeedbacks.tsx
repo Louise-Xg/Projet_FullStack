@@ -1,9 +1,8 @@
 import type { SubmitEvent } from "react";
 import { toast } from "react-toastify";
-// import { useNavigate } from "react-router";
+import styles from "../styles/EditFeedbacks.module.css";
 
 function EditFeedbacks() {
-  // const navigate = useNavigate();
   const hSubmit = async (evt: SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
 
@@ -17,24 +16,24 @@ function EditFeedbacks() {
     });
     toast.success("Feedback successfully modified!");
     evt.target.reset();
-    // navigate("/feedbacks");
   };
 
   return (
-    <section>
-      <h3>A mistake? Want to modify your previous feedback?</h3>
+    <section className={styles.edit_formular_section}>
+      <h3 className={styles.title}>
+        <span>Made a mistake?</span>
+        <span>Want to edit your feedback?</span>
+      </h3>
 
-      <form onSubmit={hSubmit}>
-        <p> Feedback ID </p>
+      <form className={styles.edit_formular} onSubmit={hSubmit}>
+        <p> Feedback ID: </p>
         <input type="number" name="id" required />
 
-        <p> Username </p>
+        <p> Username: </p>
         <input type="text" name="username" required />
 
-        <p>
-          Edit your previous message
-          <textarea name="message" required></textarea>
-        </p>
+        <p>Edit your previous message: </p>
+        <textarea name="message" required></textarea>
 
         <button type="submit">Submit</button>
       </form>
