@@ -1,8 +1,14 @@
 # Projet_FullStack
 
-# Piste possible de projet :
+Dans le cadre de la formation DWWM. 04/12/2026.
 
-Séismes, créer une page permettant de localiser des séismes sur une carte et de faire des projections 2D, chaque séisme a une fiche de présentation contenant les infos suivants : date, localisation 3D, magnitude, photos du lieu ou des dégâts + 1 zone permettant de donner son ressenti si la personne a été présente
+Il s'agit d'un brief/mini-projet full-stack en tant que développeur/développeuse web et web mobile (front-end), initialiser un front, un back et une base de données pour faire un CRUD.
+
+Ce dépôt contient plusieurs branches incluant le main, dev et les features user states (US).
+
+# Thème du mini-projet (idées) :
+
+Séismes, créer une page permettant de localiser des séismes sur une carte et de faire des projections 2D, chaque séisme a une fiche de présentation contenant les infos suivants : date, localisation 3D, magnitude, photos du lieu ou des dégâts + 1 zone permettant de donner son ressenti si la personne a été présente.
 
 # Comment initialiser un projet fullstack... :
 
