@@ -50,7 +50,7 @@ function Details_eq() {
   // 3. Display earthquake information
   return (
     <section className={styles.section_eq_details}>
-      <h2>Earthquake Details</h2>
+      <h2>Earthquake #{target_earthquake.id} Details</h2>
 
       <InteractiveMap select_earthquake={target_earthquake} />
 

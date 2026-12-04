@@ -13,9 +13,10 @@
 
 .nav_part {
   background-color: var(--navy-color);
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   display: flex;
   justify-content: flex-end;
+  gap: 2rem;
 }
 
 button {

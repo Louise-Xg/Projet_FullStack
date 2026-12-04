@@ -13,7 +13,11 @@ function Header() {
       </figure>
       <nav className={styles.nav_part}>
         <Link to="/full_eq_catalog">
-          <button> ⍟ Earthquakes</button>
+          <button> ⍟Earthquakes</button>
+        </Link>
+
+        <Link to="/feedbacks">
+          <button> ⍟View All Feedback</button>
         </Link>
       </nav>
     </header>

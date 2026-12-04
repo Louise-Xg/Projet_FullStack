@@ -1,0 +1,47 @@
+.overview_section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.main_title {
+  text-align: center;
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-h1);
+  margin: 1rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-style: italic;
+  margin: 0 2rem;
+}
+
+.feedbaks_list {
+  padding: 1rem;
+  border: 0.1rem solid var(--lightgrey-color);
+  height: 50vh;
+  overflow-y: auto;
+  margin: 1rem 3rem;
+}
+
+.feedbaks_item {
+  border: 0.1rem solid var(--lightgrey-color);
+  padding: 1rem;
+  margin: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comment_part_title {
+  font-weight: var(--font-weight-normal-bold);
+}
+
+.comment_part_username {
+  text-decoration: underline;
+}
+
+.comment_part {
+  background-color: var(--lightgrey-color);
+}
