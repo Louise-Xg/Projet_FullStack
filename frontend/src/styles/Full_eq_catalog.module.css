@@ -60,8 +60,14 @@
   border-radius: 1rem;
   text-align: center;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.eq_id {
+  padding: 0.2rem;
+  font-weight: var(--font-weight-normal-bold);
 }
 
 /* Magnitude below 4 */
