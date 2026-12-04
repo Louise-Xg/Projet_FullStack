@@ -52,9 +52,11 @@ function Full_eq_catalog() {
                 className={`${styles.magnitude_icon} ${GetMagnitudeRange(target_earthquake.magnitude)}`} //because we can apply several classes as: className= "class1 class2"
               >
                 <p>
-                  #{target_earthquake.id} {"\n"}
-                  {target_earthquake.magnitude_type} {"\n"}
-                  {target_earthquake.magnitude}
+                  <span className={styles.eq_id}>#{target_earthquake.id}</span>
+                  <span>
+                    {target_earthquake.magnitude_type}{" "}
+                    {target_earthquake.magnitude}
+                  </span>
                 </p>
               </div>
 
