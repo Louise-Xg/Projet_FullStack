@@ -42,6 +42,7 @@ Séismes, créer une page permettant de localiser des séismes sur une carte et 
 - Plusieurs erreurs 500
 - Réinitialisation de la database visible depuis le frontend/
 - Les options des fonctions du package `Leaflet`
+- US déviés
 
 # Note :
 
